@@ -1,43 +1,75 @@
-import React from 'react'
-import Title from './Title'
-import { dummyCarData, assets } from '../assets'
-import CarCard from './CarCard'
-import { useNavigate } from 'react-router-dom'
+import React from "react";
+import Title from "./Title";
+import { assets } from "../assets/assets";
+import CarCard from "./CarCard";
+import { useNavigate } from "react-router-dom";
+import { useAppContext } from "../context/AppContext"
+import { motion } from "motion/react";
 
 const FeaturedSection = () => {
-  const navigate = useNavigate()
+
+  const navigate = useNavigate();
+  const {cars} = useAppContext()
 
   return (
-    <div className='flex flex-col items-center py-24 px-6 md:px-16 lg:px-24 xl:px-32'> 
+    <motion.div 
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, ease: "easeOut" }}
       
+      className="flex flex-col items-center py-24 px-6 md:px-16 lg:px-24 xl:px-32"
+    >
       {/* Section Title */}
-      <div>
-        <Title 
-          title="Featured Vehicles" 
-          subTitle="Explore our selection of premium vehicles available for your next adventure." 
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 0.2 }}
+      >
+        <Title
+          title="Featured Vehicles"
+          subTitle="Explore our selection of premium vehicles available for your next adventure."
         />
-      </div>        
+      </motion.div>
 
       {/* Cars Grid */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-16'>
-        {dummyCarData.slice(0, 6).map((car) => (
-          <CarCard key={car._id} car={car} />
+      <motion.div
+        initial={{ opacity: 0, y: 100 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mt-16"
+      >
+        {
+          cars.slice(0, 6).map((car) => (
+            <motion.div
+              key={car._id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+            <CarCard car={car} />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       {/* CTA Button */}
-      <button 
+      <motion.button
+        initial={{ opacity: 0, y: 200 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.3 }}
         onClick={() => {
-          navigate('/cars')
-          window.scrollTo(0, 0)
+          navigate("/cars"); scrollTo(0, 0);
         }}
-        className='flex items-center justify-center gap-2 px-6 py-2 border border-borderColor hover:bg-gray-100 transition-all duration-300 rounded-md mt-16 cursor-pointer text-gray-700'
+        className="flex items-center justify-center gap-2 px-6 py-2 border border-borderColor hover:bg-gray-100 transition-all duration-300 rounded-md mt-16 cursor-pointer text-gray-700"
       >
-        Explore all cars 
-        <img src={assets.arrow_icon} alt="arrow" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"/>
-      </button>
-    </div>
-  )
-}
+        Explore all cars
+        <img
+          src={assets.arrow_icon}
+          alt="arrow"
+          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </motion.button>
+    </motion.div>
+  );
+};
 
-export default FeaturedSection
+export default FeaturedSection;

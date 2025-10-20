@@ -1,18 +1,29 @@
-import React from 'react'
-import NavbarOwner from '../../components/owner/NavbarOwner'
-import { Outlet } from 'react-router-dom'
-import Sidebar from '../../components/owner/Sidebar'
+import React, { useEffect } from "react";
+import Sidebar from "../../components/owner/Sidebar.jsx";
+import { Outlet, useNavigate } from "react-router-dom";
+import { useAppContext } from "../../context/AppContext.jsx";
 
 const Layout = () => {
+  const { authReady } = useAppContext();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!authReady) return;
+
+    const storedRole = localStorage.getItem("role") || "user";
+    if (storedRole !== "owner") {
+      navigate("/");
+    }
+  }, [authReady, navigate]);
+
   return (
-    <div className='flex flex-col'>
-      <NavbarOwner/>
-      <div className='flex'>
-        <Sidebar/>
-        <Outlet/>
+    <div className="flex">
+      <Sidebar />
+      <div className="flex-1 bg-gray-50">
+        <Outlet />
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Layout
+export default Layout;

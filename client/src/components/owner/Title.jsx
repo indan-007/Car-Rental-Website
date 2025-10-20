@@ -1,8 +1,4 @@
 import React from 'react'
-import dummyCarData from "../../data/dummyCarData";
-import dummyDashboardData from "../../data/dummyDashboardData";
-import dummyMyBookingsData from "../../data/dummyMyBookingsData";
-
 
 const Title = ({ title, subTitle }) => {
   return (

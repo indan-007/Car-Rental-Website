@@ -1,22 +1,72 @@
-import React, { useState, useEffect } from 'react';
-import { assets } from '../../assets';
-import Title from '../../components/owner/Title';
-import dummyCarData from "../../data/dummyCarData";
-import dummyDashboardData from "../../data/dummyDashboardData";
-import dummyMyBookingsData from "../../data/dummyMyBookingsData";
-
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { assets } from "../../assets/assets";
+import { formatCurrency } from "../../utils/currency";
+import Title from "../../components/owner/Title";
+import { useAppContext } from "../../context/AppContext";
+import toast from "react-hot-toast";
 
 const ManageCars = () => {
-  const currency = import.meta.env.VITE_CURRENCY;
+  const { isOwner, axios, currency } = useAppContext();
+
   const [cars, setCars] = useState([]);
 
   const fetchOwnerCars = async () => {
-    setCars(dummyCarData);
+    try {
+      const { data } = await axios.get("/api/owner/cars");
+      if (data.success) {
+        setCars(data.cars);
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  const toggleAvailability = async (carId) => {
+    try {
+      const { data } = await axios.post("/api/owner/toggle-car", { carId });
+      if (data.success) {
+        toast.success(data.message);
+        fetchOwnerCars();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  const deleteCar = async (carId) => {
+    try {
+      const confirmDelete = window.confirm(
+        "Are you sure you want to delete this car?"
+      );
+
+      if (!confirmDelete) return;
+
+      const { data } = await axios.post("/api/owner/delete-car", { carId });
+      if (data.success) {
+        toast.success(data.message);
+        fetchOwnerCars();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
   };
 
   useEffect(() => {
-    fetchOwnerCars();
-  }, []);
+    isOwner && fetchOwnerCars();
+  }, [isOwner]);
+
+  const navigate = useNavigate();
+
+  const editCar = (car) => {
+    navigate("/owner/add-car", { state: { edit: true, car } });
+  };
 
   return (
     <div className="px-4 pt-10 md:px-10 w-full">
@@ -37,56 +87,71 @@ const ManageCars = () => {
             </tr>
           </thead>
           <tbody>
-            {cars.map((car, index) => (
-              <tr key={index} className="border-t border-borderColor">
-                <td className="p-3 flex items-center gap-3">
-                  <img
-                    src={car.image}
-                    alt=""
-                    className="w-12 h-12 aspect-square rounded-md object-cover"
-                  />
-                  <div>
-                    <p className="font-medium">
-                      {car.brand} {car.model}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      {car.seating_capacity} · {car.transmission}
-                    </p>
-                  </div>
-                </td>
+            {cars.length > 0 ? (
+              cars.map((car, index) => (
+                <tr key={index} className="border-t border-borderColor">
+                  <td className="p-3 flex items-center gap-3">
+                    <img
+                      src={car.image}
+                      alt=""
+                      className="h-12 w-12 rounded-md object-cover"
+                    />
+                    <div className="max-md:hidden">
+                      <p className="font-medium">
+                        {car.brand} {car.model}
+                      </p>
+                      <p className="text-xs text-gray-500">
+                        {car.seating_capacity} · {car.transmission}
+                      </p>
+                    </div>
+                  </td>
+                  <td className="p-3 max-md:hidden">{car.category}</td>
+                  <td className="p-3">
+                    {formatCurrency(currency, car.pricePerDay)}/day
+                  </td>
+                  <td className="p-3 max-md:hidden">
+                    <span
+                      className={`px-3 py-1 rounded-full text-xs ${
+                        car.isAvailable
+                          ? "bg-green-100 text-green-500"
+                          : "bg-red-100 text-red-500"
+                      }`}
+                    >
+                      {car.isAvailable ? "Available" : "Unavailable"}
+                    </span>
+                  </td>
+                  <td className="flex items-center gap-3 p-3">
+                    <img
+                      onClick={() => toggleAvailability(car._id)}
+                      src={assets.eye_icon}
+                      alt="View"
+                      className="cursor-pointer"
+                    />
 
-                <td className="p-3 max-md:hidden">{car.category}</td>
-                <td className="p-3">
-                  {currency}
-                  {car.pricePerDay}/day
-                </td>
+                    <button
+                      onClick={() => editCar(car)}
+                      className="px-3 py-1 text-sm bg-white border border-borderColor rounded hover:bg-gray-50"
+                      aria-label={`Edit ${car.brand} ${car.model}`}
+                    >
+                      Edit
+                    </button>
 
-                <td className="p-3 max-md:hidden">
-                  <span
-                    className={`px-3 py-1 rounded-full text-xs ${
-                      car.isAvailable
-                        ? 'bg-green-100 text-green-500'
-                        : 'bg-red-100 text-red-500'
-                    }`}
-                  >
-                    {car.isAvailable ? 'Available' : 'Unavailable'}
-                  </span>
-                </td>
-
-                <td className="flex items-center gap-3 p-3">
-                  <img
-                    src={assets.eye_icon}
-                    alt="View"
-                    className="cursor-pointer"
-                  />
-                  <img
-                    src={assets.delete_icon}
-                    alt="Delete"
-                    className="cursor-pointer"
-                  />
+                    <img
+                      onClick={() => deleteCar(car._id)}
+                      src={assets.delete_icon}
+                      alt="Delete"
+                      className="cursor-pointer"
+                    />
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="5" className="p-3 text-center text-gray-500">
+                  No cars found.
                 </td>
               </tr>
-            ))}
+            )}
           </tbody>
         </table>
       </div>
@@ -94,4 +159,4 @@ const ManageCars = () => {
   );
 };
 
-export default ManageCars
+export default ManageCars;

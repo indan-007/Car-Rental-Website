@@ -1,9 +1,9 @@
-// src/data/dummyDashboardData.js
+/*// src/data/dummyDashboardData.js
 const dummyDashboardData = {
-  totalCars: 5,
-  totalBookings: 20,
-  pendingBookings: 3,
-  completedBookings: 17,
+  totalCars: 50,
+  totalBookings: 200,
+  pendingBookings: 30,
+  completedBookings: 170,
   recentBookings: [
     {
       car: { brand: "Audi", model: "A4" },
@@ -14,4 +14,4 @@ const dummyDashboardData = {
   ],
   monthlyRevenue: 5000,
 };
-export default dummyDashboardData;
+export default dummyDashboardData;*/

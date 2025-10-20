@@ -1,52 +1,73 @@
-import React, { useState } from "react"
-import Navbar from './components/Navbar'
-import { Route, Routes, useLocation } from 'react-router-dom'
-import Home from './pages/Home'
-import CarDetails from './pages/CarDetails'
-import Cars from './pages/Cars'
-import MyBookings from './pages/MyBookings'
-import Login from './components/Login'
-import Footer from './components/Footer'
-import Layout from './pages/owner/Layout'
-import Dashboard from './pages/owner/Dashboard'
-import AddCar from './pages/owner/ManageCars'
-import ManageCars from "./pages/owner/ManageCars";
-import ManageBookings from "./pages/owner/ManageBookings";
-import dummyCarData from "./data/dummyCarData.js";
-import dummyDashboardData from "./data/dummyDashboardData.js";
-import dummyMyBookingsData from "./data/dummyMyBookingsData.js";
+import React from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+import Home from "./pages/Home.jsx";
+import Login from "./components/Login.jsx";
+import { Toaster } from "react-hot-toast";
+import { useAppContext } from "./context/AppContext.jsx";
+import Cars from "./pages/Cars.jsx";
+import MyBookings from "./pages/MyBookings.jsx";
+import CarDetails from "./pages/CarDetails.jsx";
+import Rental from "./pages/Rental.jsx";
 
+// Owner & Admin Imports
+import OwnerLayout from "./pages/owner/Layout.jsx";
+import OwnerDashboard from "./pages/owner/Dashboard.jsx";
+import AddCar from "./pages/owner/AddCar.jsx";
+import ManageCars from "./pages/owner/ManageCars.jsx";
+import ManageBookingsOwner from "./pages/owner/ManageBookings.jsx";
+import AddDriver from "./pages/owner/admin/AddDriver.jsx";
+import ManageDriver from "./pages/owner/admin/ManageDriver.jsx";
 
-import About from './pages/About'
+// Driver Imports
+import DriverLayout from "./pages/driver/Layout.jsx";
+import DriverDashboard from "./pages/driver/Dashboard.jsx";
+import DriverTripHistory from "./pages/driver/TripHistory.jsx";
 
 const App = () => {
-  const [showLogin, setShowLogin] = useState(false);
-  const isOwnerPath = useLocation().pathname.startsWith("/owner");
+  const { showLogin } = useAppContext();
+  const location = useLocation();
+
+  const isAdminArea =
+    location.pathname.startsWith("/owner") ||
+    location.pathname.startsWith("/driver");
 
   return (
-    <>
-      {showLogin && <Login setShowLogin={setShowLogin} />}
-
-      {!isOwnerPath && <Navbar setShowLogin={setShowLogin} />}
-
+    <div className="min-h-screen bg-white">
+      <Toaster position="top-center" reverseOrder={false} />
+      {!isAdminArea && <Navbar />}
+      {showLogin && <Login />}
       <Routes>
-        {/* Public routes */}
-        <Route path='/' element={<Home />} />
-        <Route path='/car-details/:id' element={<CarDetails />} />
-        <Route path='/cars' element={<Cars />} />
-        <Route path='/my-bookings' element={<MyBookings />} />
+        {/* Public Routes */}
+        <Route path="/" element={<Home />} />
+        <Route path="/rental" element={<Rental />} />
+        <Route path="/cars" element={<Cars />} />
+        <Route path="/car-details/:id" element={<CarDetails />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
 
-        {/* Owner routes */}
-        <Route path='/owner' element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path='add-car' element={<AddCar />} />
-          <Route path='manage-cars' element={<ManageCars />} />
-          <Route path='manage-bookings' element={<ManageBookings />} />
+        {/* Owner and Admin Routes */}
+        <Route path="/owner" element={<OwnerLayout />}>
+          <Route index element={<OwnerDashboard />} />
+          <Route path="dashboard" element={<OwnerDashboard />} />
+          <Route path="add-car" element={<AddCar />} />
+          <Route path="manage-cars" element={<ManageCars />} />
+          <Route path="manage-bookings" element={<ManageBookingsOwner />} />
+
+          {/* CORRECTED: Admin routes are now NESTED inside owner */}
+          <Route path="admin/add-driver" element={<AddDriver />} />
+          <Route path="admin/manage-drivers" element={<ManageDriver />} />
+        </Route>
+
+        {/* Driver Routes */}
+        <Route path="/driver" element={<DriverLayout />}>
+          <Route index element={<DriverDashboard />} />
+          <Route path="dashboard" element={<DriverDashboard />} />
+          <Route path="trip-history" element={<DriverTripHistory />} />
         </Route>
       </Routes>
-
-      {!isOwnerPath && <Footer />}
-    </>
+      {!isAdminArea && <Footer />}
+    </div>
   );
 };
 

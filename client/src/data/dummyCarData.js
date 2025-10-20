@@ -1,37 +1,47 @@
+/*// src/data/dummyCarData.js
 const dummyCarData = [
   {
-    id: 1,
-    brand: "Tesla",
-    model: "Model 3",
-    seats: 5,
-    fuel: "Electric",
-    transmission: "Automatic",
-    location: "San Francisco",
-    pricePerDay: 120,
-    image: "https://example.com/tesla.jpg"
-  },
-  {
-    id: 2,
+    _id: "1",
     brand: "BMW",
     model: "X5",
-    seats: 5,
-    fuel: "Petrol",
-    transmission: "Automatic",
+    category: "SUV",
+    year: 2006,
+    seating_capacity: 4,
+    fuel_type: "Hybrid",
+    transmission: "Semi-Automatic",
     location: "New York",
-    pricePerDay: 100,
-    image: "https://example.com/bmw.jpg"
+    pricePerDay: 300,
+    image: "/car_image1.png",
+    isAvailable: true,
   },
   {
-    id: 3,
+    _id: "2",
     brand: "Toyota",
     model: "Corolla",
-    seats: 5,
-    fuel: "Hybrid",
+    category: "Sedan",
+    year: 2021,
+    seating_capacity: 4,
+    fuel_type: "Diesel",
+    transmission: "Manual",
+    location: "Chicago",
+    pricePerDay: 130,
+    image: "/car_image2.png",
+    isAvailable: true,
+  },
+  {
+    _id: "3",
+    brand: "Jeep",
+    model: "Wrangler",
+    category: "SUV",
+    year: 2023,
+    seating_capacity: 4,
+    fuel_type: "Hybrid",
     transmission: "Automatic",
     location: "Los Angeles",
-    pricePerDay: 80,
-    image: "https://example.com/toyota.jpg"
-  }
-];
+    pricePerDay: 200,
+    image: "/car_image3.png",
+    isAvailable: true,
+  },
+]
 
-export default dummyCarData;
+export default dummyCarData*/

@@ -1,4 +1,4 @@
-// src/data/dummyMyBookingsData.js
+/*// src/data/dummyMyBookingsData.js
 const dummyMyBookingsData = [
   {
     car: { brand: "BMW", model: "X5", image: "https://source.unsplash.com/random/200x200?bmw" },
@@ -8,4 +8,4 @@ const dummyMyBookingsData = [
     status: "pending",
   }
 ];
-export default dummyMyBookingsData;
+export default dummyMyBookingsData;*/
